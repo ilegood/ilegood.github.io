@@ -1,9 +1,8 @@
 /* ================================================
-   common.css  — 두 페이지 공통 스타일
-   reset + header/footer/flow 포함
+   common.css — 두 페이지 공통 스타일
    ================================================ */
 
-/* ---------------- Reset + Box-sizing ---------------- */
+/* ---------------- Reset ---------------- */
 *,
 *::before,
 *::after {
@@ -15,116 +14,106 @@
   vertical-align: baseline;
 }
 
-article,
-aside,
-details,
-figcaption,
-figure,
-footer,
-header,
-hgroup,
-menu,
-nav,
-section,
-summary {
+article, aside, details, figcaption, figure, footer, header,
+hgroup, menu, nav, section, summary {
   display: block;
 }
 
-ol,
-ul {
-  list-style: none;
-}
-blockquote,
-q {
-  quotes: none;
-}
-blockquote::before,
-blockquote::after,
-q::before,
-q::after {
-  content: none;
-}
-table {
-  border-collapse: collapse;
-  border-spacing: 0;
+ol, ul { list-style: none; }
+blockquote, q { quotes: none; }
+table { border-collapse: collapse; border-spacing: 0; }
+
+/* ---------------- 디자인 토큰 ---------------- */
+:root {
+  --bg: #f5f4fb;            /* 페이지 배경 (살짝 라벤더 낀 화이트) */
+  --surface: #ffffff;       /* 카드/박스 */
+  --ink: #1c1b2e;           /* 본문/제목 */
+  --muted: #6f6d85;         /* 보조 텍스트 */
+  --line: #e2e0f0;          /* 테두리 */
+  --point: #5b4bff;         /* 포인트: 인디고 바이올렛 */
+  --point-soft: #e9e6ff;    /* 포인트 연한 톤 */
+  --point-ink: #ffffff;     /* 포인트 위 글자색 */
+  --shadow: 0 8px 30px rgba(60, 50, 140, 0.08);
+  --radius: 20px;
 }
 
-/* ---------------- 기본 변수 · 바디 ---------------- */
-:root {
-  --primary: #2d2d30;
-  --secondary: #f3f3f3;
-  --point: #ffc60c;
-  --gray: #a5a5a5;
-}
+html { scroll-behavior: smooth; }
 
 html,
 body {
-  scroll-padding-top: 80px;
+  scroll-padding-top: 90px;
 }
 
 body {
-  background: var(--primary);
+  background: var(--bg);
   font-family: "Noto Sans KR", sans-serif;
-  color: var(--secondary);
-  line-height: 1.6;
+  color: var(--ink);
+  line-height: 1.7;
+  word-break: keep-all;
 }
 
-/* ---------------- 공통 타이포 ---------------- */
+/* ---------------- 타이포 ---------------- */
 h1 {
-  font-size: 48px;
+  font-size: 56px;
   font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
   text-align: center;
 }
 
 h3 {
   font-size: 20px;
-  font-weight: 500;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-p {
-  font-weight: 300;
-}
+p { font-weight: 400; }
 
-/* 버튼 초기화 */
 button {
   border: none;
   background: none;
   cursor: pointer;
   font-family: inherit;
-  color: var(--secondary);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--point);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* ---------------- Header ---------------- */
 header {
   position: fixed;
-  box-sizing: border-box;
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding: 16px 64px;
-  background-color: var(--primary);
+  padding: 14px 64px;
+  background: rgba(245, 244, 251, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
   z-index: 5;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
 }
 
 header img {
-  width: 180px;
+  width: 160px;
   display: block;
-  transition: 0.2s;
 }
 
 header .menu a {
-  color: var(--secondary);
+  color: var(--ink);
   text-decoration: none;
-  font-size: 18px;
-  font-weight: 300;
-  margin: 0 20px;
-  transition: 0.2s;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 18px;
+  transition: color 0.2s;
 }
 
-header a:hover {
-  text-decoration: underline;
+header a:hover,
+header .menu-item:hover > a {
   color: var(--point);
 }
 
@@ -137,23 +126,21 @@ header .flow-menu {
   position: absolute;
   top: 100%;
   left: 0;
-  width: 120%;
+  width: 150%;
   display: flex;
   flex-direction: column;
   padding: 10px 0;
-  border-radius: 5px;
-  gap: 5px;
-  background-color: var(--primary);
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
 
-  transform: translateY(-15px);
+  transform: translateY(-10px);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-
-  transition:
-    transform 0.18s ease,
-    opacity 0.18s ease,
-    visibility 0.18s ease;
+  transition: transform 0.18s ease, opacity 0.18s ease, visibility 0.18s ease;
 }
 
 header .menu-item:hover .flow-menu {
@@ -161,20 +148,13 @@ header .menu-item:hover .flow-menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-
-  transition:
-    transform 0.35s ease,
-    opacity 0.35s ease,
-    visibility 0.35s ease;
-}
-
-header .menu-item:hover > a {
-  text-decoration: underline;
-  color: var(--point);
+  transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
 }
 
 header .flow-menu a {
-  font-size: 16px;
+  font-size: 15px;
+  margin: 0;
+  padding: 6px 18px;
 }
 
 /* ---------------- Hero ---------------- */
@@ -184,19 +164,17 @@ header .flow-menu a {
 
 .hero {
   position: relative;
-  background: var(--point);
   display: flex;
   justify-content: center;
   align-items: center;
-  font-weight: bold;
   text-align: center;
+  background:
+    radial-gradient(60% 90% at 15% 20%, #cfc8ff 0%, transparent 60%),
+    radial-gradient(50% 80% at 85% 80%, #ffd9cf 0%, transparent 60%),
+    var(--point-soft);
 }
 
-.overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.3);
-}
+.overlay { display: none; }
 
 .content {
   position: relative;
@@ -205,105 +183,84 @@ header .flow-menu a {
 
 .hero .content {
   opacity: 0;
-  transform: translateY(40px);
-  animation: fadeUp 1s ease forwards;
+  transform: translateY(24px);
+  animation: fadeUp 0.9s ease forwards;
+}
+
+.hero .content p {
+  margin-top: 12px;
+  font-size: 20px;
+  color: var(--muted);
 }
 
 @keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------------- Floating Button ---------------- */
+/* ---------------- 맨 위로 버튼 ---------------- */
 .flow {
   position: fixed;
-  right: 30px;
-  bottom: 30px;
-  width: 75px;
+  right: 28px;
+  bottom: 28px;
+  width: 56px;
   aspect-ratio: 1;
-  background-color: var(--primary);
+  background: var(--point);
   border-radius: 50%;
-  filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.5));
+  box-shadow: 0 8px 24px rgba(91, 75, 255, 0.35);
   display: flex;
+  transition: transform 0.2s;
 }
+
+.flow:hover { transform: translateY(-3px); }
 
 .flow a {
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 10px;
-  border: 1px solid var(--gray);
-  border-radius: 50%;
-  color: var(--secondary);
+  color: var(--point-ink);
   text-decoration: none;
-  font-size: 24px;
+  font-size: 22px;
 }
 
 /* ---------------- Footer ---------------- */
 footer {
   text-align: center;
-  margin: 60px 0 40px;
+  margin: 80px 0 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 footer p {
   font-size: 14px;
-  color: var(--gray);
+  color: var(--muted);
 }
 
 /* ---------------- Media Query ---------------- */
 @media (max-width: 1024px) {
-  h1 {
-    font-size: 40px;
-  }
-
-  header {
-    padding: 14px 20px;
-  }
-  header img {
-    width: 150px;
-  }
-  header .menu a {
-    font-size: 16px;
-    margin: 0 10px;
-  }
-
-  .flow {
-    width: 60px;
-  }
-  .flow a {
-    margin: 5px;
-  }
+  h1 { font-size: 44px; }
+  header { padding: 12px 20px; }
+  header img { width: 140px; }
+  header .menu a { font-size: 15px; margin: 0 10px; }
 }
 
 @media (max-width: 736px) {
-  h1 {
-    font-size: 36px;
-  }
+  h1 { font-size: 34px; }
+  .hero .content p { font-size: 16px; }
+  header { padding: 10px; }
+  header img { width: 110px; }
+  header .menu a { font-size: 13px; margin: 0 4px; }
+  header .flow-menu a { font-size: 13px; }
+  .flow { width: 48px; right: 16px; bottom: 16px; }
+}
 
-  header {
-    padding: 10px;
-  }
-  header img {
-    width: 120px;
-  }
-  header .menu a {
-    font-size: 14px;
-    margin: 0 2px;
-  }
-  header .flow-menu a {
-    font-size: 13 px;
-  }
-
-  .flow {
-    width: 50px;
-  }
-  .flow a {
-    margin: 5px;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
