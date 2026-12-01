@@ -25,16 +25,40 @@ table { border-collapse: collapse; border-spacing: 0; }
 
 /* ---------------- 디자인 토큰 ---------------- */
 :root {
-  --bg: #f5f4fb;            /* 페이지 배경 (살짝 라벤더 낀 화이트) */
-  --surface: #ffffff;       /* 카드/박스 */
-  --ink: #1c1b2e;           /* 본문/제목 */
-  --muted: #6f6d85;         /* 보조 텍스트 */
-  --line: #e2e0f0;          /* 테두리 */
-  --point: #5b4bff;         /* 포인트: 인디고 바이올렛 */
-  --point-soft: #e9e6ff;    /* 포인트 연한 톤 */
-  --point-ink: #ffffff;     /* 포인트 위 글자색 */
+  color-scheme: light;
+  --bg: #f5f4fb;
+  --surface: #ffffff;
+  --ink: #1c1b2e;
+  --muted: #6f6d85;
+  --line: #e2e0f0;
+  --point: #5b4bff;
+  --point-soft: #e9e6ff;
+  --point-ink: #ffffff;
+  --header-bg: rgba(245, 244, 251, 0.85);
+  --hero-a: #cfc8ff;
+  --hero-b: #ffd9cf;
+  --chip-bg: rgba(255, 255, 255, 0.92);
   --shadow: 0 8px 30px rgba(60, 50, 140, 0.08);
-  --radius: 20px;
+  --glow: 0 14px 36px rgba(91, 75, 255, 0.16);
+}
+
+/* 다크모드: theme.js가 <html data-theme="dark"> 를 붙여줍니다 */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #161526;
+  --surface: #1f1e35;
+  --ink: #ecebf7;
+  --muted: #a3a1bd;
+  --line: #2f2d4b;
+  --point: #9a8dff;
+  --point-soft: #2b2856;
+  --point-ink: #14122b;
+  --header-bg: rgba(22, 21, 38, 0.85);
+  --hero-a: #3b3391;
+  --hero-b: #5a2d57;
+  --chip-bg: rgba(31, 30, 53, 0.92);
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  --glow: 0 14px 36px rgba(0, 0, 0, 0.5);
 }
 
 html { scroll-behavior: smooth; }
@@ -50,6 +74,7 @@ body {
   color: var(--ink);
   line-height: 1.7;
   word-break: keep-all;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 /* ---------------- 타이포 ---------------- */
@@ -91,7 +116,7 @@ header {
   align-items: center;
   width: 100%;
   padding: 14px 64px;
-  background: rgba(245, 244, 251, 0.85);
+  background: var(--header-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -169,8 +194,8 @@ header .flow-menu a {
   align-items: center;
   text-align: center;
   background:
-    radial-gradient(60% 90% at 15% 20%, #cfc8ff 0%, transparent 60%),
-    radial-gradient(50% 80% at 85% 80%, #ffd9cf 0%, transparent 60%),
+    radial-gradient(60% 90% at 15% 20%, var(--hero-a) 0%, transparent 60%),
+    radial-gradient(50% 80% at 85% 80%, var(--hero-b) 0%, transparent 60%),
     var(--point-soft);
 }
 
@@ -214,13 +239,138 @@ header .flow-menu a {
 .flow:hover { transform: translateY(-3px); }
 
 .flow a {
+  position: relative;
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--point-ink);
   text-decoration: none;
-  font-size: 22px;
+  font-size: 0; /* 글자 화살표는 숨기고 아래 ::before/::after로 그림 */
+}
+
+.flow a::before,
+.flow a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+
+/* 화살촉 */
+.flow a::before {
+  width: 10px;
+  height: 10px;
+  border-top: 2.5px solid currentColor;
+  border-left: 2.5px solid currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* 몸통 (길이를 줄이려면 height 값을 줄이세요) */
+.flow a::after {
+  width: 2.5px;
+  height: 13px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translate(-50%, -50%) translateY(-0.5px);
+}
+
+/* ---------------- 다크모드 토글 ---------------- */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  margin-left: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1;
+  vertical-align: middle;
+  transition: border-color 0.2s, color 0.2s;
+}
+.theme-toggle::before { content: "☾"; }
+:root[data-theme="dark"] .theme-toggle::before { content: "☀"; }
+.theme-toggle:hover { border-color: var(--point); color: var(--point); }
+
+/* ---------------- 프로젝트 카드 (메인/목록 공통) ---------------- */
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1100px;
+  margin: 48px auto 0;
+  padding: 0 24px;
+}
+
+.project-list a {
+  display: block;
+  height: 100%;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 22px;
+}
+
+.project-list article {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 12px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-list article:hover {
+  transform: translateY(-6px);
+  border-color: var(--point);
+  box-shadow: var(--glow);
+}
+
+.project-list article img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+/* 종류 칩: data-filter 값이 그대로 표시됩니다 (utility -> Utility) */
+.project-list article::before {
+  content: attr(data-filter);
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--point);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 18px 12px 6px;
+}
+.card-header h3 { font-size: 18px; }
+.card-header span { flex-shrink: 0; color: var(--muted); font-size: 14px; font-weight: 500; }
+
+.project-list article p {
+  margin: 0 12px;
+  color: var(--muted);
+  font-size: 15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* ---------------- Footer ---------------- */
@@ -245,6 +395,7 @@ footer p {
   header { padding: 12px 20px; }
   header img { width: 140px; }
   header .menu a { font-size: 15px; margin: 0 10px; }
+  .project-list { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 736px) {
@@ -255,6 +406,8 @@ footer p {
   header .menu a { font-size: 13px; margin: 0 4px; }
   header .flow-menu a { font-size: 13px; }
   .flow { width: 48px; right: 16px; bottom: 16px; }
+  .theme-toggle { width: 30px; height: 30px; margin-left: 6px; font-size: 14px; }
+  .project-list { grid-template-columns: 1fr; padding: 0 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
