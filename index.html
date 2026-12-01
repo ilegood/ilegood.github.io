@@ -4,10 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HJM Portfolio</title>
+    <script src="./theme.js"></script>
     <link rel="stylesheet" href="./common.css" />
     <link rel="stylesheet" href="./hjm-portfolio.css" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -27,6 +28,7 @@
             <a href="./project.html">All Projects</a>
           </div>
         </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="다크 모드로 전환"></button>
       </nav>
     </header>
 
@@ -164,38 +166,45 @@
         </h2>
       </div>
 
-      <div class="project">
-        <div class="thumb">
-          <img src="./components/bg.png" alt="프로젝트 1 썸네일" />
-        </div>
-        <div class="info">
-          <h3>Project 1</h3>
-          <p>설명</p>
-          <button class="move" aria-label="프로젝트 1 보기">→</button>
-        </div>
+      <div class="project-list">
+        <a href="./project1.html" class="project-link">
+          <article data-filter="utility">
+            <img src="./components/bg.png" alt="Utility 1" />
+            <div class="card-header">
+              <h3>Utility 1</h3>
+              <span>2024-01-01</span>
+            </div>
+            <p>설명</p>
+          </article>
+        </a>
+
+        <a href="./project2.html" class="project-link">
+          <article data-filter="utility">
+            <img src="./components/bg.png" alt="Utility 2" />
+            <div class="card-header">
+              <h3>Utility 2</h3>
+              <span>2024-02-01</span>
+            </div>
+            <p>설명</p>
+          </article>
+        </a>
+
+        <a href="./project3.html" class="project-link">
+          <article data-filter="game">
+            <img src="./components/bg.png" alt="Game 1" />
+            <div class="card-header">
+              <h3>Game 1</h3>
+              <span>2024-03-01</span>
+            </div>
+            <p>설명</p>
+          </article>
+        </a>
       </div>
 
-      <div class="project reverse">
-        <div class="thumb">
-          <img src="./components/bg.png" alt="프로젝트 2 썸네일" />
-        </div>
-        <div class="info">
-          <h3>Project 2</h3>
-          <p>설명</p>
-          <button class="move" aria-label="프로젝트 2 보기">→</button>
-        </div>
-      </div>
-
-      <div class="project">
-        <div class="thumb">
-          <img src="./components/bg.png" alt="프로젝트 3 썸네일" />
-        </div>
-        <div class="info">
-          <h3>Project 3</h3>
-          <p>설명</p>
-          <button class="move" aria-label="프로젝트 3 보기">→</button>
-        </div>
-      </div>
+      <a href="./project.html" class="more-box">
+        <span>더 많은 프로젝트 보기</span>
+        <span aria-hidden="true">→</span>
+      </a>
     </section>
 
     <div class="flow"><a href="#" aria-label="맨 위로">↑</a></div>
