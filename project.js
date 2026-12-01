@@ -1,52 +1,54 @@
 // =======================
-// 1️⃣ 프로젝트 데이터
+// 1. 프로젝트 데이터
+// category: "utility"(편의성 사이트) / "game"(게임)
+// 종류를 늘리려면 여기 값과 project.html 의 필터 버튼 data-filter 를 똑같이 추가하세요.
 // =======================
 
 const projects = [
   {
-    title: "Web 1",
+    title: "Utility 1",
     date: "2024-01-01",
     desc: "description",
     image: "./components/bg.png",
-    link: "/project1.html",
-    category: "web",
+    link: "./project1.html",
+    category: "utility",
   },
   {
-    title: "Web 2",
+    title: "Utility 2",
     date: "2024-02-01",
     desc: "description2",
     image: "./components/bg.png",
-    link: "/project2.html",
-    category: "web",
+    link: "./project2.html",
+    category: "utility",
   },
   {
-    title: "App 1",
+    title: "Game 1",
     date: "2024-03-01",
     desc: "description3",
     image: "./components/bg.png",
-    link: "/project3.html",
-    category: "app",
+    link: "./project3.html",
+    category: "game",
   },
   {
-    title: "Design 1",
+    title: "Game 2",
     date: "2024-04-01",
     desc: "description4",
     image: "./components/bg.png",
-    link: "/project4.html",
-    category: "design",
+    link: "./project4.html",
+    category: "game",
   },
   {
-    title: "Design 2",
+    title: "Utility 3",
     date: "2024-05-01",
     desc: "description5",
     image: "./components/bg.png",
-    link: "/project5.html",
-    category: "design",
+    link: "./project5.html",
+    category: "utility",
   },
 ];
 
 // =======================
-// 2️⃣ 카드 자동 생성
+// 2. 카드 자동 생성
 // =======================
 
 const container = document.querySelector(".project-list");
@@ -69,7 +71,7 @@ container.innerHTML = projects
   .join("");
 
 // =======================
-// 3️⃣ 필터 기능
+// 3. 필터 기능
 // =======================
 
 const filterBtns = document.querySelectorAll(".filter-btn");
@@ -81,41 +83,33 @@ function moveSlider(btn) {
   slider.style.transform = `translateX(${btn.offsetLeft}px)`;
 }
 
-// 초기 active 버튼 위치
 const initialActive = document.querySelector(".filter-btn.active");
 if (initialActive) moveSlider(initialActive);
 
 filterBtns.forEach((btn) => {
   btn.addEventListener("click", () => {
-    // active 변경
     filterBtns.forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-
     moveSlider(btn);
 
-    const filter = btn.dataset.filter;
+    const selected = btn.dataset.filter;
 
-    const cards = container.querySelectorAll("article");
-
-    cards.forEach((card) => {
-      if (filter === "all" || filter === card.dataset.filter) {
-        card.parentElement.style.display = "block";
-      } else {
-        card.parentElement.style.display = "none";
-      }
+    container.querySelectorAll("article").forEach((card) => {
+      const show = selected === "all" || selected === card.dataset.filter;
+      card.parentElement.style.display = show ? "block" : "none";
     });
   });
 });
 
 // =======================
-// 4️⃣ 필터 hover 슬라이더
+// 4. 필터 hover 슬라이더
 // =======================
 
-const filter = document.querySelector(".filter");
+const filterEl = document.querySelector(".filter");
 
-if (filter) {
-  filter.addEventListener("mousemove", (e) => {
-    const filterRect = filter.getBoundingClientRect();
+if (filterEl) {
+  filterEl.addEventListener("mousemove", (e) => {
+    const filterRect = filterEl.getBoundingClientRect();
     const mouseX = e.clientX - filterRect.left;
 
     let closestBtn = null;
@@ -150,24 +144,23 @@ if (filter) {
     hover.style.transform = `translateX(${x}px)`;
   });
 
-  filter.addEventListener("mouseleave", () => {
+  filterEl.addEventListener("mouseleave", () => {
     hover.style.opacity = "0";
   });
 }
 
 // =======================
-// 5️⃣ 메뉴 화살표 제어
+// 5. 메뉴 화살표 (hjm-portfolio.js 와 동일한 방식)
 // =======================
 
-const box = document.querySelector(".menu-item");
-const arrow = document.querySelector(".menu-item .arrow");
+const menuBox = document.querySelector(".menu-item");
+const menuArrow = document.querySelector(".menu-item > a");
 
-if (box && arrow) {
-  box.addEventListener("mouseenter", () => {
-    arrow.textContent = "▴";
+if (menuBox && menuArrow) {
+  menuBox.addEventListener("mouseenter", () => {
+    menuArrow.textContent = "PROJECTS ▴";
   });
-
-  box.addEventListener("mouseleave", () => {
-    arrow.textContent = "▾";
+  menuBox.addEventListener("mouseleave", () => {
+    menuArrow.textContent = "PROJECTS ▾";
   });
 }
