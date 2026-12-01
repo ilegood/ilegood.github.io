@@ -1,110 +1,109 @@
 /* ================================================
-   project.css  — 프로젝트 목록 페이지 전용 스타일
+   project.css — 프로젝트 목록 페이지 전용 스타일
    ================================================ */
 
 /* ---------------- Hero (좁은 비율) ---------------- */
 .hero {
   aspect-ratio: 16 / 3;
 }
-/* ---------------- 필터 ---------------- */
 
+/* ---------------- 필터 ---------------- */
+/* 메인 페이지의 .container와 이름이 겹쳐서 .filter-wrap 으로 바꾸는 걸 추천합니다.
+   (바꾸면 project.html의 class도 같이 수정) */
 .container {
   display: flex;
   justify-content: center;
-  margin-top: 20px;
+  margin-top: 40px;
 }
 
 .filter {
   display: flex;
   justify-content: center;
-  background-color: rgba(0, 0, 0, 0.2);
-  border-radius: 50px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px;
   position: relative;
+  box-shadow: var(--shadow);
 }
 
 .filter .slider {
   position: absolute;
-  top: 0;
+  top: 4px;
   left: 0;
-  height: 100%;
-  border-radius: 50px;
-  background-color: var(--secondary);
-  transition:
-    transform 0.3s ease,
-    width 0.3s ease;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  background: var(--point);
+  transition: transform 0.3s ease, width 0.3s ease;
   z-index: 0;
 }
 
 .filter .hover-slider {
   position: absolute;
-  top: 0;
+  top: 4px;
   left: 0;
-  height: 100%;
-  border-radius: 50px;
-  background-color: rgba(255, 255, 255, 0.4);
-  transition:
-    transform 0.15s ease,
-    width 0.15s ease,
-    opacity 0.2s ease;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  background: var(--point-soft);
+  transition: transform 0.15s ease, width 0.15s ease, opacity 0.2s ease;
   z-index: 0;
   opacity: 0;
   pointer-events: none;
 }
 
 .filter-btn {
-  width: 150px;
-  padding: 10px;
-  border-radius: 50px;
-  font-size: 20px;
+  width: 120px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--muted);
   position: relative;
   z-index: 1;
-  transition:
-    color 0.3s ease,
-    font-weight 0.3s ease;
+  transition: color 0.3s ease;
 }
 
-.filter-btn:hover {
-  background-color: transparent;
-}
+.filter-btn:hover { color: var(--ink); }
 
 .filter-btn.active {
-  color: var(--primary);
-  font-weight: bold;
+  color: var(--point-ink);
+  font-weight: 700;
 }
 
 /* ---------------- 그리드 ---------------- */
 .project-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-  margin: 20px 50px;
-}
-
-.project-list article {
-  background: #3a3a3f;
-  padding: 20px;
-  border-radius: 12px;
-  min-height: 250px;
-  transition:
-    transform 0.3s,
-    background-color 0.3s,
-    filter 0.3s;
+  gap: 28px;
+  max-width: 1100px;
+  margin: 40px auto 0;
+  padding: 0 24px;
 }
 
 .project-list a {
   text-decoration: none;
-  color: var(--secondary);
+  color: var(--ink);
+}
+
+.project-list article {
+  height: 100%;
+  background: var(--surface);
+  padding: 16px 16px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  min-height: 250px;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .project-list article:hover {
-  transform: translateY(-8px);
-  background-color: var(--secondary);
-  color: var(--primary);
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4));
+  transform: translateY(-6px);
+  border-color: var(--point);
+  box-shadow: 0 14px 36px rgba(91, 75, 255, 0.16);
 }
 
 .project-list article img {
-  border-radius: 10px;
+  border-radius: 12px;
   width: 100%;
   height: auto;
   display: block;
@@ -114,30 +113,30 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 7px 0 3px;
+  margin: 14px 4px 4px;
 }
 
 .card-header span {
-  color: var(--gray);
-  font-size: 18px;
+  color: var(--muted);
+  font-size: 14px;
   font-weight: 500;
 }
 
-/* hover 시 날짜 색상 유지 */
-.project-list article:hover .card-header span {
-  color: var(--primary);
+.project-list article p {
+  margin: 0 4px;
+  color: var(--muted);
+  font-size: 15px;
 }
 
 /* ---------------- Media Query ---------------- */
 @media (max-width: 1024px) {
-  .project-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .project-list { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 736px) {
   .project-list {
     grid-template-columns: 1fr;
-    margin: 20px;
+    padding: 0 16px;
   }
+  .filter-btn { width: 80px; font-size: 14px; }
 }
