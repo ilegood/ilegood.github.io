@@ -283,17 +283,32 @@ h2 {
 }
 .section-title h2 { margin-bottom: 0; }
 
-.more {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 24px;
-  color: var(--muted);
+.more { display: none; }
+.more-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  min-width: 220px;
+  margin: 34px auto 0;
+  padding: 14px 24px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 600;
   text-decoration: none;
-  transition: color 0.2s;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease, color .2s ease;
 }
-.more:hover { color: var(--point); }
+.more-box:hover {
+  transform: translateY(-3px);
+  border-color: var(--point);
+  background: var(--point-soft);
+  color: var(--point);
+}
+.more-box-icon { font-size: 18px; transition: transform .2s ease; }
+.more-box:hover .more-box-icon { transform: translate(3px, -3px); }
 
 /* 카드 그리드는 common.css 의 .project-list 공유, 여기서는 컨테이너 안쪽 여백만 조정 */
 #projects .project-list {
@@ -302,26 +317,7 @@ h2 {
   max-width: none;
 }
 
-/* 더보기 칸 */
-.more-box {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 10px;
-  margin-top: 28px;
-  padding: 22px;
-  border: 2px dashed var(--line);
-  border-radius: 20px;
-  color: var(--muted);
-  font-weight: 500;
-  text-decoration: none;
-  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
-}
-.more-box:hover {
-  border-color: var(--point);
-  color: var(--point);
-  background: var(--point-soft);
-}
+
 
 /* ---------------- 스크롤 Reveal ---------------- */
 section {
