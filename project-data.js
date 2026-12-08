@@ -96,6 +96,8 @@ window.projectDetails = {
       }
     ],
     github: "https://github.com/ilegood/Do-Not-Play-This-Game",
-    live: "https://ilegood.github.io/Do-Not-Play-This-Game/"
+    live: "https://ilegood.github.io/Do-Not-Play-This-Game/",
+    liveTitle: "Play Demo",
+    liveDescription: "README에 기재된 브라우저 플레이 링크"
   }
 };
