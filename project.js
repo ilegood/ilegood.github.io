@@ -1,5 +1,8 @@
 // 프로젝트 목록과 필터
 const projects = [
+  { id: "arcadia", title: "아카디아(Arcadia) - 졸업작품", date: "2026.08.24 – 2026.10.19", desc: "졸업작품 게임 프로젝트 · 모델링 및 게임 구현", image: "./components/project-covers/arcadia.svg", category: "game", tags: ["개인", "게임", "모델링", "게임 구현"] },
+  { id: "arcanaBrew", title: "아르카나 브루 (Arcana Brew)", date: "2026.03.10 – 2026.06.10", desc: "게임 엔진 구현과 환경 구성, 보스 몬스터 모델링", image: "./components/project-covers/arcana-brew.svg", category: "game", tags: ["팀", "게임", "게임 엔진", "환경 구성"] },
+  { id: "growFarm", title: "그로우 팜 (Grow Farm)", date: "2025.03.11 – 2025.06.09", desc: "농장 테마 게임 프로젝트 · 캐릭터 디자인 및 개발", image: "./components/project-covers/grow-farm.svg", category: "game", tags: ["팀", "게임", "캐릭터 디자인"] },
   { id: "blankspace", title: "BlankSpace", date: "기간 미정", desc: "게임 창작자를 위한 문서·관계도·플로우차트 통합 워크스페이스", image: "./components/project-covers/blankspace.svg", category: "utility", tags: ["개인", "웹", "생산성"] },
   { id: "peepedia", title: "Peepedia · 짹과사전", date: "기간 미정", desc: "새의 사진과 울음소리, 생태 정보를 탐색하는 온라인 도감", image: "./components/project-covers/peepedia.svg", category: "utility", tags: ["개인", "웹", "도감"] },
   { id: "geulssedam", title: "Geulssedam · 글씨담", date: "기간 미정", desc: "손글씨 이미지를 검증하고 TTF·WOFF2 폰트로 만드는 서비스", image: "./components/project-covers/geulssedam.svg", category: "utility", tags: ["개인", "웹", "폰트 제작"] },
