@@ -109,7 +109,10 @@ window.projectDetails = {
         description: "사용자가 템플릿을 내려받아 글자를 작성한 뒤 투명 PNG로 업로드하면, 품질 검증과 이미지 처리 과정을 거쳐 TTF·WOFF2 폰트로 만드는 웹 서비스야.\n\n10×10 표준 템플릿, 글자 칸 단위의 해상도·투명 배경·빈 칸·잘림·획 두께·가이드선 검증, 칸 분할, 벡터화, 폰트 빌드 파이프라인으로 구성돼. 비회원 임시 토큰 방식과 업로드 파일의 7일 후 자동 삭제도 설계 항목에 포함되어 있어. README 기준 자동 삭제와 일부 마무리 작업은 아직 로드맵에 남아 있어.\n\n기술: React, TypeScript, Vite, Python, FastAPI, OpenCV, Pillow, NumPy, fontTools, Docker Compose, pytest."
       }
     ],
-    github: "https://github.com/ilegood/Geulssedam"
+    github: "https://github.com/ilegood/Geulssedam",
+    live: "https://ilegood.github.io/Geulssedam/",
+    liveTitle: "Live Demo",
+    liveDescription: "GitHub Pages에 배포된 프런트엔드"
   },
   hallae: {
     title: "할래말래",
