@@ -1,10 +1,10 @@
 // 프로젝트 목록과 필터
 const projects = [
-  { id: "blankspace", title: "BlankSpace", date: "PERSONAL PROJECT", desc: "게임 창작자를 위한 문서·관계도·플로우차트 통합 워크스페이스", image: "./components/project-covers/blankspace.svg", category: "utility" },
-  { id: "peepedia", title: "Peepedia · 짹과사전", date: "PERSONAL PROJECT", desc: "새의 사진과 울음소리, 생태 정보를 탐색하는 온라인 도감", image: "./components/project-covers/peepedia.svg", category: "utility" },
-  { id: "geulssedam", title: "Geulssedam · 글씨담", date: "PERSONAL PROJECT", desc: "손글씨 이미지를 검증하고 TTF·WOFF2 폰트로 만드는 서비스", image: "./components/project-covers/geulssedam.svg", category: "utility" },
-  { id: "hallae", title: "할래말래", date: "TEAM PROJECT · 2026", desc: "관심사 기반 모임 탐색과 게시글, 실시간 채팅 커뮤니티", image: "https://raw.githubusercontent.com/ilegood/hlml-server/main/images/main.png", category: "utility" },
-  { id: "doNotPlay", title: "Do Not Play This Game", date: "PERSONAL GAME", desc: "게임 시스템이 UI와 조작을 방해하는 브라우저 탄막 생존 게임", image: "./components/project-covers/donot.svg", category: "game" }
+  { id: "blankspace", title: "BlankSpace", date: "기간 미정", desc: "게임 창작자를 위한 문서·관계도·플로우차트 통합 워크스페이스", image: "./components/project-covers/blankspace.svg", category: "utility", tags: ["개인", "웹", "생산성"] },
+  { id: "peepedia", title: "Peepedia · 짹과사전", date: "기간 미정", desc: "새의 사진과 울음소리, 생태 정보를 탐색하는 온라인 도감", image: "./components/project-covers/peepedia.svg", category: "utility", tags: ["개인", "웹", "도감"] },
+  { id: "geulssedam", title: "Geulssedam · 글씨담", date: "기간 미정", desc: "손글씨 이미지를 검증하고 TTF·WOFF2 폰트로 만드는 서비스", image: "./components/project-covers/geulssedam.svg", category: "utility", tags: ["개인", "웹", "폰트 제작"] },
+  { id: "hallae", title: "할래말래", date: "2026.03.16 – 2026.04.20", desc: "관심사 기반 모임 탐색과 게시글, 실시간 채팅 커뮤니티", image: "https://raw.githubusercontent.com/ilegood/hlml-server/main/images/main.png", category: "utility", tags: ["팀", "웹", "커뮤니티", "실시간 채팅"] },
+  { id: "doNotPlay", title: "Do Not Play This Game", date: "기간 미정", desc: "게임 시스템이 UI와 조작을 방해하는 브라우저 탄막 생존 게임", image: "./components/project-covers/donot.svg", category: "game", tags: ["개인", "게임", "JavaScript", "Canvas"] }
 ];
 
 const container = document.querySelector(".project-list");
@@ -13,8 +13,12 @@ if (container) {
     <a href="./project-detail.html?id=${encodeURIComponent(project.id)}" class="project-link">
       <article data-filter="${project.category}">
         <img src="${project.image}" alt="${project.title}" loading="lazy" />
-        <div class="card-header"><h3>${project.title}</h3><span>${project.date}</span></div>
+        <div class="card-heading">
+          <h3>${project.title}</h3>
+          <span class="project-date">${project.date}</span>
+        </div>
         <p>${project.desc}</p>
+        <div class="project-tags">${project.tags.map(tag => `<span class="project-tag">${tag}</span>`).join("")}</div>
       </article>
     </a>
   `).join("");
@@ -37,6 +41,7 @@ filterBtns.forEach((btn) => {
     btn.classList.add("active");
     moveSlider(btn);
     const selected = btn.dataset.filter;
+    if (!container) return;
     container.querySelectorAll("article").forEach((card) => {
       card.parentElement.style.display = selected === "all" || selected === card.dataset.filter ? "block" : "none";
     });
