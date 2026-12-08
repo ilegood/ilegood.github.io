@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f4fb" />
+    <title>HJM Portfolio — Project Detail</title>
+    <script src="./theme.js"></script>
+    <link rel="stylesheet" href="./common.css" />
+    <link rel="stylesheet" href="./project-detail.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="detail-page">
+    <header>
+      <a href="./index.html"><img src="./components/Logo.png" alt="HJM 로고" /></a>
+      <nav class="menu">
+        <a href="./index.html#about">ABOUT</a>
+        <a href="./index.html#curriculum">CURRICULUM</a>
+        <a href="./index.html#skills">SKILLS</a>
+        <div class="menu-item active">
+          <a href="./project.html">PROJECTS ▾</a>
+          <div class="flow-menu">
+            <a href="./index.html#projects">Recent Projects</a>
+            <a href="./project.html">All Projects</a>
+          </div>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="다크 모드로 전환"></button>
+      </nav>
+    </header>
+
+    <main class="detail-shell">
+      <div class="detail-topbar">
+        <a class="back-link" href="./project.html">← BACK TO PROJECTS</a>
+        <span class="detail-counter" id="detailCounter"></span>
+      </div>
+
+      <div class="detail-layout">
+        <section class="detail-gallery" id="detailGallery" aria-label="프로젝트 이미지"></section>
+
+        <aside class="detail-sidebar" aria-live="polite">
+          <div class="sidebar-inner">
+            <p class="eyebrow" id="detailCategory">PROJECT</p>
+            <h1 id="detailTitle">Project</h1>
+            <p class="detail-meta" id="detailMeta"></p>
+            <div class="active-description" id="activeDescription">
+              <span class="description-index" id="descriptionIndex">01</span>
+              <h2 id="activeHeading">프로젝트 소개</h2>
+              <p id="activeText"></p>
+            </div>
+            <div class="section-progress" aria-hidden="true">
+              <span id="sectionProgress"></span>
+            </div>
+            <p class="scroll-hint">SCROLL TO EXPLORE <span>↓</span></p>
+          </div>
+        </aside>
+      </div>
+
+      <section class="project-archive" id="projectArchive">
+        <div class="archive-heading">
+          <p class="eyebrow">PROJECT ARCHIVE</p>
+          <h2>Explore the Project</h2>
+          <p>프로젝트의 결과물과 제작 과정을 확인해 보세요.</p>
+        </div>
+        <div class="archive-links" id="archiveLinks"></div>
+      </section>
+    </main>
+
+    <div class="flow"><a href="#" aria-label="맨 위로">↑</a></div>
+    <footer>
+      <p>황지민</p>
+      <p>010-0000-0000 | ilegood5807@gmail.com</p>
+      <p>Copyrights ©2026 by HJM. All Rights Reserved.</p>
+    </footer>
+
+    <script src="./project-data.js"></script>
+    <script src="./project-detail.js"></script>
+  </body>
+</html>
