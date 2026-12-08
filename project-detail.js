@@ -23,7 +23,10 @@
 
   document.title = "HJM Portfolio — " + detail.title;
   titleEl.textContent = detail.title;
-  document.getElementById("detailCategory").textContent = detail.category || "PROJECT";
+  document.getElementById("detailCategory").textContent = detail.category === "UTILITY" ? "유틸" : detail.category === "GAME" ? "게임" : (detail.category || "PROJECT");
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[ch]);
   const startDate = detail.dateStart || "";
   const endDate = detail.dateEnd || "";
   const dateRange = startDate && endDate ? startDate + " ~ " + endDate : (startDate || endDate);
@@ -31,10 +34,6 @@
   const tagsEl = document.getElementById("detailTags");
   if (tagsEl) tagsEl.innerHTML = (detail.tags || []).map(tag => `<span class="detail-tag">${escapeHtml(tag)}</span>`).join("");
   counterEl.textContent = String(detail.images.length).padStart(2, "0") + " SECTIONS";
-
-  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[ch]);
 
   gallery.innerHTML = detail.images.map((item, index) => `
     <figure class="gallery-item" data-index="${index}">
