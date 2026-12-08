@@ -3,6 +3,63 @@
  * 이미지가 실제 UI 캡처가 아닌 프로젝트 커버인 경우 caption에 구분해 표시합니다.
  */
 window.projectDetails = {
+  arcadia: {
+    title: "아카디아(Arcadia) - 졸업작품",
+    periodLabel: "2026.08.24 – 2026.10.19",
+    dateLabel: "2026.08.24 – 2026.10.19",
+    tags: ["개인", "게임", "모델링", "게임 구현"],
+    category: "GAME",
+    images: [
+      {
+        src: "./components/project-covers/arcadia.svg",
+        alt: "아카디아 졸업작품 프로젝트 커버",
+        caption: "프로젝트 커버",
+        heading: "아카디아(Arcadia) - 졸업작품",
+        description: "졸업작품으로 진행한 디자인·개발 프로젝트야. 담당 역할은 모델링 및 게임 구현이야."
+      }
+    ],
+    live: "https://canva.link/nny0ijn34ndjl7i",
+    liveTitle: "프로젝트 결과물",
+    liveDescription: "Canva에 정리한 졸업작품 자료 확인"
+  },
+  arcanaBrew: {
+    title: "아르카나 브루 (Arcana Brew)",
+    periodLabel: "2026.03.10 – 2026.06.10",
+    dateLabel: "2026.03.10 – 2026.06.10",
+    tags: ["팀", "게임", "게임 엔진", "환경 구성", "보스 모델링"],
+    category: "GAME",
+    images: [
+      {
+        src: "./components/project-covers/arcana-brew.svg",
+        alt: "아르카나 브루 프로젝트 커버",
+        caption: "프로젝트 커버",
+        heading: "아르카나 브루 (Arcana Brew)",
+        description: "팀으로 진행한 디자인·개발 프로젝트야. 게임 엔진 구현과 환경 구성, 보스 몬스터 모델링을 담당했어."
+      }
+    ],
+    live: "https://canva.link/jr3ph6f32lqjpfz",
+    liveTitle: "프로젝트 결과물",
+    liveDescription: "Canva에 정리한 프로젝트 자료 확인"
+  },
+  growFarm: {
+    title: "그로우 팜 (Grow Farm)",
+    periodLabel: "2025.03.11 – 2025.06.09",
+    dateLabel: "2025.03.11 – 2025.06.09",
+    tags: ["팀", "게임", "캐릭터 디자인"],
+    category: "GAME",
+    images: [
+      {
+        src: "./components/project-covers/grow-farm.svg",
+        alt: "그로우 팜 프로젝트 커버",
+        caption: "프로젝트 커버",
+        heading: "그로우 팜 (Grow Farm)",
+        description: "팀으로 진행한 디자인·개발 프로젝트야. 캐릭터 디자인 및 개발을 담당했어."
+      }
+    ],
+    live: "https://canva.link/7vvvnqcaosfi4u4",
+    liveTitle: "프로젝트 결과물",
+    liveDescription: "Canva에 정리한 프로젝트 자료 확인"
+  },
   blankspace: {
     title: "BlankSpace",
     periodLabel: "기간 미정",
