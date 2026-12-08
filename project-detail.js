@@ -10,13 +10,14 @@
   const indexEl = document.getElementById("descriptionIndex");
   const progressEl = document.getElementById("sectionProgress");
   const counterEl = document.getElementById("detailCounter");
+  const activeDescription = document.getElementById("activeDescription");
 
   function showError() {
     titleEl.textContent = "프로젝트를 찾을 수 없습니다.";
     document.getElementById("detailCategory").textContent = "NOT FOUND";
     document.getElementById("detailMeta").textContent = "프로젝트 목록으로 돌아가 다시 선택해 주세요.";
     gallery.innerHTML = '<div class="archive-empty">요청한 프로젝트 데이터가 없습니다. <a href="./project.html">프로젝트 목록으로 돌아가기</a></div>';
-    document.getElementById("activeDescription").hidden = true;
+    activeDescription.hidden = true;
     document.getElementById("projectArchive").hidden = true;
   }
   if (!detail) { showError(); return; }
@@ -43,41 +44,63 @@
 
   const items = [...gallery.querySelectorAll(".gallery-item")];
   let activeIndex = -1;
-  let fadeTimer;
+  let scrollFrame = 0;
+
   function setActive(index) {
     if (index < 0 || index >= detail.images.length || index === activeIndex) return;
     activeIndex = index;
     const item = detail.images[index];
-    document.getElementById("activeDescription").classList.add("is-changing");
-    window.clearTimeout(fadeTimer);
-    fadeTimer = window.setTimeout(() => {
-      indexEl.textContent = String(index + 1).padStart(2, "0");
-      headingEl.textContent = item.heading || "프로젝트";
-      textEl.textContent = item.description || "";
-      progressEl.style.width = ((index + 1) / detail.images.length * 100) + "%";
-      counterEl.textContent = String(index + 1).padStart(2, "0") + " / " + String(detail.images.length).padStart(2, "0");
-      document.getElementById("activeDescription").classList.remove("is-changing");
-    }, 130);
+
+    indexEl.textContent = String(index + 1).padStart(2, "0");
+    headingEl.textContent = item.heading || "프로젝트";
+    textEl.textContent = item.description || "";
+    progressEl.style.width = ((index + 1) / detail.images.length * 100) + "%";
+    counterEl.textContent = String(index + 1).padStart(2, "0") + " / " + String(detail.images.length).padStart(2, "0");
   }
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActive(Number(visible.target.dataset.index));
-    }, { root: null, rootMargin: "-35% 0px -35% 0px", threshold: [0, .15, .35, .6, .85] });
-    items.forEach((item) => observer.observe(item));
-  } else {
-    window.addEventListener("scroll", () => {
-      let closest = 0, distance = Infinity;
-      items.forEach((item, index) => {
-        const d = Math.abs(item.getBoundingClientRect().top - window.innerHeight * .4);
-        if (d < distance) { distance = d; closest = index; }
-      });
-      setActive(closest);
-    }, { passive: true });
+  // IntersectionObserver의 일부 entry만 비교하지 않고, 매 프레임 모든 사진의
+  // 실제 화면상 위치를 비교해 기준선(화면 높이의 42%)에 가장 가까운 사진을 선택한다.
+  function updateActiveFromScroll() {
+    scrollFrame = 0;
+    if (!items.length) return;
+
+    const referenceY = window.innerHeight * 0.42;
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    items.forEach((item, index) => {
+      const rect = item.getBoundingClientRect();
+      const centerY = rect.top + rect.height / 2;
+      const distance = Math.abs(centerY - referenceY);
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    setActive(closestIndex);
   }
-  setActive(0);
+
+  function requestActiveUpdate() {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(updateActiveFromScroll);
+  }
+
+  window.addEventListener("scroll", requestActiveUpdate, { passive: true });
+  window.addEventListener("resize", requestActiveUpdate, { passive: true });
+
+  // 이미지가 늦게 로드되어 높이가 바뀌는 경우에도 올바른 사진을 다시 판정한다.
+  items.forEach((item) => {
+    const img = item.querySelector("img");
+    if (img && !img.complete) {
+      img.addEventListener("load", requestActiveUpdate, { once: true });
+      img.addEventListener("error", requestActiveUpdate, { once: true });
+    }
+  });
+
+  // 초기 레이아웃 계산이 끝난 뒤 첫 번째로 보이는 사진부터 판정한다.
+  requestActiveUpdate();
+  window.requestAnimationFrame(requestActiveUpdate);
 
   const projectArchive = document.getElementById("projectArchive");
   const archiveLinks = document.getElementById("archiveLinks");
