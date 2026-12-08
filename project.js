@@ -1,14 +1,10 @@
-// =======================
-// 프로젝트 데이터
-// 상세 정보는 project-data.js에서 관리합니다.
-// 새 프로젝트를 추가할 때는 아래 배열에 항목을 추가하세요.
-// =======================
+// 프로젝트 목록과 필터
 const projects = [
-  { id: "utility1", title: "Utility 1", date: "2024-01-01", desc: "description", image: "./components/bg.png", category: "utility" },
-  { id: "utility2", title: "Utility 2", date: "2024-02-01", desc: "description2", image: "./components/bg.png", category: "utility" },
-  { id: "game1", title: "Game 1", date: "2024-03-01", desc: "description3", image: "./components/bg.png", category: "game" },
-  { id: "game2", title: "Game 2", date: "2024-04-01", desc: "description4", image: "./components/bg.png", category: "game" },
-  { id: "utility3", title: "Utility 3", date: "2024-05-01", desc: "description5", image: "./components/bg.png", category: "utility" },
+  { id: "blankspace", title: "BlankSpace", date: "PERSONAL PROJECT", desc: "게임 창작자를 위한 문서·관계도·플로우차트 통합 워크스페이스", image: "./components/project-covers/blankspace.svg", category: "utility" },
+  { id: "peepedia", title: "Peepedia · 짹과사전", date: "PERSONAL PROJECT", desc: "새의 사진과 울음소리, 생태 정보를 탐색하는 온라인 도감", image: "./components/project-covers/peepedia.svg", category: "utility" },
+  { id: "geulssedam", title: "Geulssedam · 글씨담", date: "PERSONAL PROJECT", desc: "손글씨 이미지를 검증하고 TTF·WOFF2 폰트로 만드는 서비스", image: "./components/project-covers/geulssedam.svg", category: "utility" },
+  { id: "hallae", title: "할래말래", date: "TEAM PROJECT · 2026", desc: "관심사 기반 모임 탐색과 게시글, 실시간 채팅 커뮤니티", image: "https://raw.githubusercontent.com/ilegood/hlml-server/main/images/main.png", category: "utility" },
+  { id: "doNotPlay", title: "Do Not Play This Game", date: "PERSONAL GAME", desc: "게임 시스템이 UI와 조작을 방해하는 브라우저 탄막 생존 게임", image: "./components/project-covers/donot.svg", category: "game" }
 ];
 
 const container = document.querySelector(".project-list");
@@ -27,7 +23,6 @@ if (container) {
 const filterBtns = document.querySelectorAll(".filter-btn");
 const slider = document.querySelector(".slider");
 const hover = document.querySelector(".hover-slider");
-
 function moveSlider(btn) {
   if (!slider || !btn) return;
   slider.style.width = btn.offsetWidth + "px";
@@ -68,7 +63,6 @@ if (filterEl && hover) {
   });
   filterEl.addEventListener("mouseleave", () => { hover.style.opacity = "0"; });
 }
-
 const menuBox = document.querySelector(".menu-item");
 const menuArrow = document.querySelector(".menu-item > a");
 if (menuBox && menuArrow) {
