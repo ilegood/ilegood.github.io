@@ -5,7 +5,9 @@
 window.projectDetails = {
   blankspace: {
     title: "BlankSpace",
-    periodLabel: "개인 프로젝트",
+    periodLabel: "기간 미정",
+    dateLabel: "기간 미정",
+    tags: ["개인", "웹", "생산성"],
     category: "UTILITY",
     images: [
       {
@@ -20,7 +22,9 @@ window.projectDetails = {
   },
   peepedia: {
     title: "Peepedia · 짹과사전",
-    periodLabel: "개인 프로젝트",
+    periodLabel: "기간 미정",
+    dateLabel: "기간 미정",
+    tags: ["개인", "웹", "도감"],
     category: "UTILITY",
     images: [
       {
@@ -35,7 +39,9 @@ window.projectDetails = {
   },
   geulssedam: {
     title: "Geulssedam · 글씨담",
-    periodLabel: "개인 프로젝트",
+    periodLabel: "기간 미정",
+    dateLabel: "기간 미정",
+    tags: ["개인", "웹", "폰트 제작"],
     category: "UTILITY",
     images: [
       {
@@ -50,7 +56,9 @@ window.projectDetails = {
   },
   hallae: {
     title: "할래말래",
-    periodLabel: "팀 프로젝트 · 2026.03.16 – 2026.04.20",
+    periodLabel: "2026.03.16 – 2026.04.20",
+    dateLabel: "2026.03.16 – 2026.04.20",
+    tags: ["팀", "웹", "커뮤니티", "실시간 채팅"],
     category: "UTILITY",
     images: [
       {
@@ -84,7 +92,9 @@ window.projectDetails = {
   },
   doNotPlay: {
     title: "Do Not Play This Game",
-    periodLabel: "개인 프로젝트 · 1주일 이내",
+    periodLabel: "기간 미정",
+    dateLabel: "기간 미정",
+    tags: ["개인", "게임", "JavaScript", "Canvas"],
     category: "GAME",
     images: [
       {
