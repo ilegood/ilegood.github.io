@@ -27,7 +27,9 @@
   const startDate = detail.dateStart || "";
   const endDate = detail.dateEnd || "";
   const dateRange = startDate && endDate ? startDate + " ~ " + endDate : (startDate || endDate);
-  document.getElementById("detailMeta").textContent = dateRange || detail.periodLabel || "";
+  document.getElementById("detailMeta").textContent = dateRange || detail.dateLabel || detail.periodLabel || "기간 미정";
+  const tagsEl = document.getElementById("detailTags");
+  if (tagsEl) tagsEl.innerHTML = (detail.tags || []).map(tag => `<span class="detail-tag">${escapeHtml(tag)}</span>`).join("");
   counterEl.textContent = String(detail.images.length).padStart(2, "0") + " SECTIONS";
 
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
