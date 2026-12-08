@@ -88,7 +88,7 @@
   const links = [];
   const linkCard = (url, title, description, icon) =>
     `<a class="archive-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer"><span class="archive-link-icon">${icon}</span><span class="archive-link-copy"><strong>${title}</strong><small>${description}</small></span><span class="archive-link-arrow">↗</span></a>`;
-  if (detail.live) links.push(linkCard(detail.live, "Live Service", "실제 서비스 열기", "LIVE"));
+  if (detail.live) links.push(linkCard(detail.live, detail.liveTitle || "Live Service", detail.liveDescription || "실제 서비스 열기", "LIVE"));
   if (detail.github) links.push(linkCard(detail.github, "GitHub Repository", "프로젝트 소스 코드 확인", "GH"));
   if (detail.githubServer) links.push(linkCard(detail.githubServer, "Backend Repository", "서버 소스 코드 확인", "API"));
   if (links.length) archiveLinks.innerHTML = links.join("");
