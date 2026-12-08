@@ -24,7 +24,10 @@
   document.title = "HJM Portfolio — " + detail.title;
   titleEl.textContent = detail.title;
   document.getElementById("detailCategory").textContent = detail.category || "PROJECT";
-  document.getElementById("detailMeta").textContent = detail.date || "";
+  const startDate = detail.dateStart || "";
+  const endDate = detail.dateEnd || "";
+  const dateRange = startDate && endDate ? startDate + " ~ " + endDate : (startDate || endDate);
+  document.getElementById("detailMeta").textContent = dateRange;
   counterEl.textContent = String(detail.images.length).padStart(2, "0") + " SECTIONS";
 
   const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
@@ -76,6 +79,7 @@
   }
   setActive(0);
 
+  const projectArchive = document.getElementById("projectArchive");
   const archiveLinks = document.getElementById("archiveLinks");
   const links = [];
   if (detail.github && detail.github.trim()) {
@@ -88,7 +92,12 @@
       links.push(`<a class="archive-link youtube-card" href="${escapeHtml(detail.youtube)}" target="_blank" rel="noopener noreferrer"><div class="youtube-thumb"><img src="${thumb}" alt="YouTube 영상 썸네일" loading="lazy" /><span class="youtube-play" aria-hidden="true">▶</span></div><div class="youtube-caption"><span><strong>${escapeHtml(detail.youtubeTitle || "Project Video")}</strong><small>${escapeHtml(detail.youtubeDescription || "YouTube에서 영상 보기")}</small></span><span class="archive-link-arrow">WATCH ON YOUTUBE ↗</span></div></a>`);
     }
   }
-  archiveLinks.innerHTML = links.length ? links.join("") : '<p class="archive-empty">등록된 외부 링크가 없습니다. project-data.js에서 GitHub 또는 YouTube 주소를 입력하면 여기에 표시됩니다.</p>';
+
+  if (links.length > 0) {
+    archiveLinks.innerHTML = links.join("");
+  } else {
+    projectArchive.hidden = true;
+  }
 
   function getYouTubeId(url) {
     try {
